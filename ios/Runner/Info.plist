@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>BT SecureChat</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>bluetooth_chat</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(FLUTTER_BUILD_NAME)</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+    <key>CFBundleVersion</key>
+    <string>$(FLUTTER_BUILD_NUMBER)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!-- ═══════════════════════════════════════════
+         PERFORMANCE & DISPLAY
+         ═══════════════════════════════════════════ -->
+    
+    <!-- Enables 120Hz scrolling on ProMotion displays (iPhone 13 Pro+) -->
+    <key>CADisableMinimumFrameDurationOnPhone</key>
+    <true/>
+
+    <!-- Enable the Impeller rendering engine for smooth animations -->
+    <key>FLTEnableImpeller</key>
+    <true/>
+
+    <!-- Enforce Dark Mode style to match AppTheme -->
+    <key>UIUserInterfaceStyle</key>
+    <string>Dark</string>
+
+    <!-- ═══════════════════════════════════════════
+         BLUETOOTH PERMISSIONS
+         ═══════════════════════════════════════════ -->
+    
+    <!-- iOS 13+ Bluetooth Permission -->
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>BT SecureChat uses Bluetooth to discover and connect to nearby devices to send encrypted messages without an internet connection.</string>
+    
+    <!-- iOS 12 and below Bluetooth Permission -->
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>BT SecureChat needs Bluetooth access to communicate with nearby devices for secure offline messaging.</string>
+
+    <!-- ═══════════════════════════════════════════
+         BACKGROUND MODES
+         Required for persistent scanning and chatting
+         ═══════════════════════════════════════════ -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>bluetooth-central</string>
+        <string>bluetooth-peripheral</string>
+    </array>
+
+    <!-- ═══════════════════════════════════════════
+         SECURITY & COMPLIANCE
+         ═══════════════════════════════════════════ -->
+    
+    <!-- Indicates the app uses standard encryption (skips export compliance) -->
+    <key>ITSAppUsesNonExemptEncryption</key>
+    <false/>
+
+    <!-- Block all external web traffic (Secure Offline App) -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+
+    <!-- ═══════════════════════════════════════════
+         UI CONFIGURATION
+         ═══════════════════════════════════════════ -->
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+    <key>UIMainStoryboardFile</key>
+    <string>Main</string>
+    
+    <!-- Light status bar icons (white) -->
+    <key>UIStatusBarStyle</key>
+    <string>UIStatusBarStyleLightContent</string>
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <false/>
+
+    <!-- Orientations -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+</dict>
+</plist>
