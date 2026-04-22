@@ -30,9 +30,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _boot() async {
-    // Request permissions only on platforms that need them
+    // UPDATED: Request the full set of permissions (BT, Camera, Photos, etc.)
     if (AppPlatform.needsRuntimePermissions) {
-      final granted = await PermissionHelper.requestBluetoothPermissions();
+      final granted = await PermissionHelper.requestAllPermissions();
       if (!granted && mounted) {
         setState(() {
           _permissionDenied = true;
@@ -43,13 +43,23 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     if (!mounted) return;
+
+    // Reset flags if retrying
+    setState(() {
+      _permissionDenied = false;
+    });
+
     final service = context.read<BluetoothService>();
     await service.initialize();
-    if (mounted) setState(() => _initialized = true);
+
+    if (mounted) {
+      setState(() => _initialized = true);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    // Standardized breakpoint for tablet/desktop layout
     final isWide = MediaQuery.of(context).size.width >= 720;
 
     return Scaffold(
@@ -139,11 +149,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           Container(width: 1, color: AppTheme.borderGlow),
 
-          // Right panel: Chat UI or Placeholder
+          // Right panel: Master-Detail Chat
           Expanded(
             child: service.isConnected
-                // IMPROVEMENT: Render Chat directly in the right pane for tablets
-                ? const ChatScreen()
+                ? const ChatScreen() // Shows chat inline on tablets
                 : Center(
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
                       const Icon(Icons.bluetooth,
@@ -249,11 +258,9 @@ class _HomeScreenState extends State<HomeScreen> {
             border: Border.all(color: AppTheme.accentCyan.withOpacity(0.3)),
             borderRadius: BorderRadius.circular(4),
           ),
-          child: Text('AES-256 · RANDOM IV',
+          child: const Text('AES-256 · RANDOM IV',
               style: TextStyle(
-                  color: AppTheme.accentCyan.withOpacity(0.7),
-                  fontSize: 9,
-                  letterSpacing: 1)),
+                  color: AppTheme.accentCyan, fontSize: 9, letterSpacing: 1)),
         ),
       ]),
     );
@@ -480,7 +487,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
       const ScanAnimation(size: 110),
       const SizedBox(height: 22),
-      Text('INITIALIZING BLUETOOTH',
+      Text('INITIALIZING SECURE SERVICES', // Updated text
           style: TextStyle(
               color: AppTheme.accentCyan.withOpacity(0.7),
               fontSize: 10,
@@ -494,9 +501,10 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Padding(
       padding: const EdgeInsets.all(32),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const Icon(Icons.bluetooth_disabled, color: AppTheme.danger, size: 56),
+        const Icon(Icons.security_update_warning,
+            color: AppTheme.danger, size: 56), // Updated icon
         const SizedBox(height: 20),
-        const Text('BLUETOOTH PERMISSION DENIED',
+        const Text('PERMISSIONS REQUIRED',
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: AppTheme.danger,
@@ -505,7 +513,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 letterSpacing: 1)),
         const SizedBox(height: 12),
         const Text(
-          'BT SecureChat needs Bluetooth and Location access to discover and connect to nearby devices.',
+          'SecureChat needs Bluetooth, Location, and Camera access to function correctly. Some permissions were denied.',
           textAlign: TextAlign.center,
           style: TextStyle(
               color: AppTheme.textSecondary, fontSize: 13, height: 1.5),
@@ -529,7 +537,6 @@ class _HomeScreenState extends State<HomeScreen> {
     ));
   }
 
-  // IMPROVEMENT: Handle navigation properly as a result of an action
   Future<void> _connect(
       BuildContext context, BTDevice device, BluetoothService service) async {
     await service.stopDiscovery();
@@ -537,12 +544,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (!mounted) return;
 
-    // After attempting connection, check if it succeeded
     if (service.isConnected) {
       final isWide = MediaQuery.of(context).size.width >= 720;
-
-      // If we are on a phone (narrow), push the screen.
-      // Used `push` instead of `pushReplacement` so the user can hit the back button
       if (!isWide) {
         Navigator.push(
           context,
